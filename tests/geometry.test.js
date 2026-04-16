@@ -25,8 +25,8 @@ test("buildMarkerLayout promotes selected notes above the base marker size", () 
 test("buildLabelLayout applies compact and hidden collision rules", () => {
   const pitches = [
     { id: "a", cents: 0 },
-    { id: "b", cents: 30 },
-    { id: "c", cents: 55 }
+    { id: "b", cents: 40 },
+    { id: "c", cents: 68 }
   ];
 
   const layout = buildLabelLayout(pitches);

@@ -234,7 +234,7 @@ function renderScene(state, tunings) {
                   ["semi", "Semi"],
                   ["wolf", "Wolf"]
                 ].map(([key, label]) => `
-                  <button class="chip-button ${state.activeLayers.has(key) ? `active-${key === "third" ? "third" : key}` : ""}" data-action="toggle-layer" data-layer="${key}">${label}</button>
+                  <button class="chip-button ${state.activeLayers.has(key) ? `active-${key}` : ""}" data-action="toggle-layer" data-layer="${key}">${label}</button>
                 `).join("")}
               </div>
             </div>
@@ -242,7 +242,7 @@ function renderScene(state, tunings) {
           <svg class="scene-svg" viewBox="0 0 1200 720" role="img" aria-label="Monochord scene">
             <rect class="scene-paper" x="18" y="18" width="1164" height="684" rx="26" ry="26"></rect>
             <rect class="scene-inset" x="34" y="34" width="1132" height="652" rx="18" ry="18"></rect>
-            <text class="scene-caption" x="78" y="64">Quarter-comma meantone monochord</text>
+            <text class="scene-caption" x="78" y="64">${mainTuning.name} monochord</text>
             <text class="scene-endpoint" x="${SCENE_FRAME.stringStartX}" y="${SCENE_FRAME.stringY + 146}" text-anchor="middle">C</text>
             <text class="scene-endpoint-muted" x="${SCENE_FRAME.stringStartX}" y="${SCENE_FRAME.stringY + 166}" text-anchor="middle">0.0c</text>
             <text class="scene-endpoint" x="${SCENE_FRAME.stringEndX}" y="${SCENE_FRAME.stringY + 146}" text-anchor="middle">C'</text>

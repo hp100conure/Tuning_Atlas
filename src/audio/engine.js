@@ -1,6 +1,7 @@
 export class AudioEngine {
   constructor() {
     this.context = null;
+    this._compareTimer = null;
   }
 
   async ensureContext() {
@@ -67,10 +68,14 @@ export class AudioEngine {
 
   async playCompare(mainTuning, compareTuning, target, preset = "pure") {
     await this.ensureContext();
+    clearTimeout(this._compareTimer);
+
     if (target.kind === "pitch") {
       await this.playPitch(mainTuning, target.id, preset);
-      setTimeout(() => {
-        this.playPitch(compareTuning, target.id, preset);
+      this._compareTimer = setTimeout(() => {
+        if (this.context) {
+          this.playPitch(compareTuning, target.id, preset);
+        }
       }, 1120);
       return;
     }
@@ -78,12 +83,17 @@ export class AudioEngine {
     const mainInterval = mainTuning.intervals.find((entry) => entry.id === target.id);
     const compareInterval = compareTuning.intervals.find((entry) => entry.id === target.id) ?? mainInterval;
     await this.playInterval(mainTuning, mainInterval, preset);
-    setTimeout(() => {
-      this.playInterval(compareTuning, compareInterval, preset);
+    this._compareTimer = setTimeout(() => {
+      if (this.context) {
+        this.playInterval(compareTuning, compareInterval, preset);
+      }
     }, 1120);
   }
 
   dispose() {
+    clearTimeout(this._compareTimer);
+    this._compareTimer = null;
+
     if (!this.context) {
       return;
     }
